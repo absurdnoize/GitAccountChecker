@@ -1,0 +1,14 @@
+# Build outputs
+src/bin/
+src/obj/
+publish/
+release/
+
+# VS / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Release artifacts (keep zip out of source)
+*.zip
