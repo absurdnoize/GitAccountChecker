@@ -1,0 +1,5 @@
+E:\Projects\GitAccountChecker\src\obj\Release\net8.0-windows\win-x64\GitAccountChecker.csproj.AssemblyReference.cache
+E:\Projects\GitAccountChecker\src\obj\Release\net8.0-windows\win-x64\GitAccountChecker.GeneratedMSBuildEditorConfig.editorconfig
+E:\Projects\GitAccountChecker\src\obj\Release\net8.0-windows\win-x64\GitAccountChecker.AssemblyInfoInputs.cache
+E:\Projects\GitAccountChecker\src\obj\Release\net8.0-windows\win-x64\GitAccountChecker.AssemblyInfo.cs
+E:\Projects\GitAccountChecker\src\obj\Release\net8.0-windows\win-x64\GitAccountChecker.csproj.CoreCompileInputs.cache

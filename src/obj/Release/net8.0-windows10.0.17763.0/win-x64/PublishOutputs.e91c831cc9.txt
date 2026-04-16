@@ -1,0 +1,3 @@
+e:\Projects\GitAccountChecker\publish\GitAccountChecker.pdb
+e:\Projects\GitAccountChecker\publish\Resources\icon.ico
+e:\Projects\GitAccountChecker\publish\GitAccountChecker.exe
