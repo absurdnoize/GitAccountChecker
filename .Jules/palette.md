@@ -1,0 +1,3 @@
+## 2024-03-24 - Accessibility and Placeholder hints in WinForms
+**Learning:** WinForms `TextBox` controls lack intrinsic accessible names when placed next to custom labels (unlike semantic `<label for>` in HTML), causing screen readers to announce them blindly. Additionally, providing format examples within `TextBox` controls significantly reduces ambiguity, but historically WinForms required P/Invoke for this. .NET Core 3.0+ natively supports `PlaceholderText`.
+**Action:** Always map the text of an adjacent visual `Label` to the `TextBox.AccessibleName` property, and utilize the native `PlaceholderText` property to provide immediate format hints (e.g. "e.g. jane@example.com") for cleaner and more accessible dialogs without needing extra UI clutter.
