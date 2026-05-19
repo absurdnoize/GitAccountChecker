@@ -47,8 +47,8 @@ try {
     $settings = New-ScheduledTaskSettingsSet `
         -ExecutionTimeLimit (New-TimeSpan -Hours 0) `
         -MultipleInstances IgnoreNew `
-        -DisallowStartIfOnBatteries:$false `
-        -StopIfGoingOnBatteries:$false
+        -AllowStartIfOnBatteries `
+        -DontStopIfGoingOnBatteries
 
     Register-ScheduledTask `
         -TaskName $TaskName `
