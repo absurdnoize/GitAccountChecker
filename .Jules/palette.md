@@ -1,0 +1,3 @@
+## 2026-05-18 - Add Required Field Indicators and Placeholder Texts
+**Learning:** Empty text boxes in Windows Forms dialogs (like ProcessPickerDialog, AccountEditDialog, AccountDialog, ManualProcessDialog) can leave users confused about what input is expected, and missing required indicators leads to frustrating validation errors upon submission. Adding PlaceholderText and '*' to labels are effective micro-UX patterns for these issues.
+**Action:** Always check input fields in new Windows Forms dialogs for missing placeholder texts or required field indicators to prevent validation frustration and clarify expectations.
