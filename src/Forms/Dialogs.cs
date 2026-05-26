@@ -37,9 +37,9 @@ public class AccountDialog : Form
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         Controls.Add(layout);
 
-        _tbLabel = AddRow(layout, "Label",  existing?.Label ?? "");
-        _tbName  = AddRow(layout, "Name",   existing?.Name  ?? "");
-        _tbEmail = AddRow(layout, "Email",  existing?.Email ?? "");
+        _tbLabel = AddRow(layout, "Label",  existing?.Label ?? "", "e.g. Work");
+        _tbName  = AddRow(layout, "Name",   existing?.Name  ?? "", "e.g. John Doe");
+        _tbEmail = AddRow(layout, "Email",  existing?.Email ?? "", "e.g. john@example.com");
 
         var bar = new Panel { Dock = DockStyle.Bottom, Height = 56, BackColor = Card, Padding = new Padding(16, 10, 16, 10) };
         Controls.Add(bar);
@@ -86,14 +86,15 @@ public class AccountDialog : Form
         CancelButton = btnCancel;
     }
 
-    TextBox AddRow(TableLayoutPanel t, string lbl, string val)
+    TextBox AddRow(TableLayoutPanel t, string lbl, string val, string placeholder)
     {
         t.Controls.Add(new Label { Text = lbl, ForeColor = Muted, AutoSize = true, Anchor = AnchorStyles.Right });
         var tb = new TextBox
         {
             Text = val, Dock = DockStyle.Fill,
             BackColor = Input, ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle,
-            Font = new Font("Segoe UI", 9.5f), Margin = new Padding(0, 4, 0, 4)
+            Font = new Font("Segoe UI", 9.5f), Margin = new Padding(0, 4, 0, 4),
+            AccessibleName = lbl, PlaceholderText = placeholder
         };
         t.Controls.Add(tb);
         return tb;
@@ -134,7 +135,8 @@ public class ProcessPickerDialog : Form
             Dock = DockStyle.Top, Height = 30,
             BackColor = Color.FromArgb(14, 14, 24), ForeColor = FgText,
             BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 9.5f),
-            Margin = new Padding(12, 0, 12, 0)
+            Margin = new Padding(12, 0, 12, 0),
+            AccessibleName = "Search running processes", PlaceholderText = "Search running processes..."
         };
 
         var list = new ListBox
@@ -228,11 +230,11 @@ public class ManualProcessDialog : Form
         Controls.Add(layout);
 
         layout.Controls.Add(new Label { Text = "Display Name", ForeColor = Muted, AutoSize = true, Anchor = AnchorStyles.Right });
-        _tbDisplay = new TextBox { Dock = DockStyle.Fill, BackColor = Color.FromArgb(14,14,24), ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle };
+        _tbDisplay = new TextBox { Dock = DockStyle.Fill, BackColor = Color.FromArgb(14,14,24), ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle, AccessibleName = "Display Name", PlaceholderText = "e.g. Rider" };
         layout.Controls.Add(_tbDisplay);
 
         layout.Controls.Add(new Label { Text = ".exe name", ForeColor = Muted, AutoSize = true, Anchor = AnchorStyles.Right });
-        _tbExe = new TextBox { Dock = DockStyle.Fill, BackColor = Color.FromArgb(14,14,24), ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle, PlaceholderText = "e.g. rider64.exe" };
+        _tbExe = new TextBox { Dock = DockStyle.Fill, BackColor = Color.FromArgb(14,14,24), ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle, PlaceholderText = "e.g. rider64.exe", AccessibleName = ".exe name" };
         layout.Controls.Add(_tbExe);
 
         var bar = new Panel { Dock = DockStyle.Bottom, Height = 54, BackColor = Card };
