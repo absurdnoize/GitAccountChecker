@@ -1,0 +1,3 @@
+## 2024-05-23 - WinForms Accessibility and Placeholders
+**Learning:** In this WinForms app, custom layout structures (like TableLayoutPanel with separate Label and TextBox controls) do not automatically associate the visual label with the input field for screen readers, breaking accessibility. Furthermore, users benefit from format hints in inputs like Email.
+**Action:** When modifying WinForms UI components in this project, explicitly map the text of adjacent visual Labels to the `TextBox.AccessibleName` property and utilize the `PlaceholderText` property to provide format hints for improved accessibility.
