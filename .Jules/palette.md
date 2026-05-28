@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility and Format Hints in WinForms
+**Learning:** When adding text inputs in a WinForms application, especially when the visual label isn't directly bound to the input via structural relationships (unlike HTML `<label for="...">`), you must explicitly map the label text to the `TextBox.AccessibleName` property so screen readers can correctly announce the input's purpose. Additionally, `PlaceholderText` should be actively utilized to provide in-line format hints without cluttering the UI.
+**Action:** Always set `AccessibleName` and `PlaceholderText` explicitly on WinForms `TextBox` controls.
