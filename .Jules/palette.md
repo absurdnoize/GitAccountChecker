@@ -1,0 +1,3 @@
+## 2026-05-29 - Explicit AccessibleName Mapping in WinForms
+**Learning:** In WinForms applications, screen readers often struggle to associate visual `Label` controls with adjacent input fields (`TextBox`) automatically, unlike HTML where `<label for="...">` exists.
+**Action:** When adding or modifying TextBoxes, explicitly set the `TextBox.AccessibleName` property to match the text of the preceding visual label. Additionally, use the `PlaceholderText` property to provide a format hint, improving both accessibility and general user experience.
