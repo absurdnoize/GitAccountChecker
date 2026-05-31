@@ -1,0 +1,3 @@
+## 2024-06-25 - WinForms Dynamic Layout Accessibility Mapping
+**Learning:** When using TableLayoutPanel helpers (like `AddField` or `AddRow`) to dynamically generate `Label` + `TextBox` pairs in WinForms, the visual proximity does not automatically associate the label with the input for screen readers. Explicitly passing the label's string value to the generated `TextBox.AccessibleName` is required to ensure basic accessibility compliance for form fields.
+**Action:** When creating utility methods that build labeled input rows in WinForms, ensure the text provided for the visual label is also assigned to the `AccessibleName` property of the interactive control.
