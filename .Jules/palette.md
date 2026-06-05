@@ -1,0 +1,3 @@
+## 2026-06-05 - Accessible Forms in WinForms
+**Learning:** In WinForms, unlike Web Forms where labels are mapped to inputs via `id` and `for`, you must explicitly map the text of adjacent visual `Label` controls to the `TextBox.AccessibleName` property for screen readers to announce them correctly. Additionally, utilizing the `TextBox.PlaceholderText` property is an effective way to provide format hints.
+**Action:** When creating text inputs dynamically or generally in WinForms, always map the adjacent label text to `TextBox.AccessibleName` and use `PlaceholderText` for format hints to improve accessibility.
