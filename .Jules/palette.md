@@ -1,0 +1,3 @@
+## 2024-06-06 - WinForms Input Accessibility
+**Learning:** WinForms TextBox controls do not automatically map preceding Label text for screen readers. This leaves inputs unannounced if `AccessibleName` isn't explicitly set. Additionally, native `PlaceholderText` is a great way to provide inline formatting hints (e.g. for Name/Email inputs) without extra UI clutter.
+**Action:** Always map the text of visually adjacent labels to the `TextBox.AccessibleName` property, and utilize `PlaceholderText` on `TextBox` controls to provide example values where the expected format might not be immediately obvious.
