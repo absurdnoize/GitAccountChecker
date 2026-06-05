@@ -89,11 +89,19 @@ public class AccountDialog : Form
     TextBox AddRow(TableLayoutPanel t, string lbl, string val)
     {
         t.Controls.Add(new Label { Text = lbl, ForeColor = Muted, AutoSize = true, Anchor = AnchorStyles.Right });
+
+        string placeholder = "";
+        if (lbl.Equals("Label", StringComparison.OrdinalIgnoreCase)) placeholder = "e.g. Work, Personal";
+        else if (lbl.Equals("Name", StringComparison.OrdinalIgnoreCase)) placeholder = "e.g. John Doe";
+        else if (lbl.Equals("Email", StringComparison.OrdinalIgnoreCase)) placeholder = "e.g. john@example.com";
+
         var tb = new TextBox
         {
             Text = val, Dock = DockStyle.Fill,
             BackColor = Input, ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle,
-            Font = new Font("Segoe UI", 9.5f), Margin = new Padding(0, 4, 0, 4)
+            Font = new Font("Segoe UI", 9.5f), Margin = new Padding(0, 4, 0, 4),
+            AccessibleName = lbl,
+            PlaceholderText = placeholder
         };
         t.Controls.Add(tb);
         return tb;
