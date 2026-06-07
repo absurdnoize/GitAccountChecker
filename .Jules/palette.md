@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility and Format Hints in WinForms
+**Learning:** In WinForms, assigning the `AccessibleName` property to correspond with the visual label helps screen readers correctly interpret input fields. Using the `PlaceholderText` property provides helpful context directly inside the text box for expected input formats.
+**Action:** When creating forms, explicitly map adjacent visual labels to the `TextBox.AccessibleName` property and utilize `PlaceholderText` to display format hints.
