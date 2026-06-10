@@ -1,0 +1,3 @@
+## 2026-06-10 - WinForms TextBox Accessibility and Guidance
+**Learning:** WinForms TextBoxes lack native placeholder and aria-label equivalents unless explicitly set using the `PlaceholderText` and `AccessibleName` properties. Relying only on adjacent labels reduces accessibility for screen readers and offers poor context when empty.
+**Action:** When implementing or refactoring custom UI inputs in WinForms, explicitly map the text of adjacent visual Labels to the `TextBox.AccessibleName` property, and utilize the `PlaceholderText` property to provide format hints (e.g. "e.g. john@example.com").
