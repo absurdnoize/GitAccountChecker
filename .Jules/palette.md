@@ -1,0 +1,3 @@
+## 2024-06-12 - WinForms TextBox Accessibility and Format Hints
+**Learning:** In WinForms applications without native label-to-input linkage (like HTML's `for` attribute), screen readers often fail to announce the purpose of text inputs correctly. Additionally, users benefit from inline format hints, especially for inputs like emails or executable names.
+**Action:** Always explicitly map the adjacent visual Label's text to the `TextBox.AccessibleName` property. Utilize the `PlaceholderText` property on TextBoxes to provide clear, inline examples of the expected format (e.g., "e.g. john@example.com").
