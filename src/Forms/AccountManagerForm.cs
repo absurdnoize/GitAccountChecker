@@ -334,9 +334,9 @@ public class AccountEditDialog : Form
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         Controls.Add(layout);
 
-        _tbLabel = AddField(layout, "Label",  _existing?.Label ?? "");
-        _tbName  = AddField(layout, "Name",   _existing?.Name  ?? "");
-        _tbEmail = AddField(layout, "Email",  _existing?.Email ?? "");
+        _tbLabel = AddField(layout, "Label",  _existing?.Label ?? "", "e.g., Work or Personal");
+        _tbName  = AddField(layout, "Name",   _existing?.Name  ?? "", "e.g., John Doe");
+        _tbEmail = AddField(layout, "Email",  _existing?.Email ?? "", "e.g., john.doe@example.com");
 
         // Buttons
         var bar = new FlowLayoutPanel
@@ -373,7 +373,7 @@ public class AccountEditDialog : Form
         CancelButton = btnCancel;
     }
 
-    private TextBox AddField(TableLayoutPanel layout, string label, string value)
+    private TextBox AddField(TableLayoutPanel layout, string label, string value, string placeholderText)
     {
         layout.Controls.Add(new Label
         {
@@ -386,7 +386,9 @@ public class AccountEditDialog : Form
             BackColor = Color.FromArgb(24, 24, 40),
             ForeColor = Color.FromArgb(230, 230, 255),
             BorderStyle = BorderStyle.FixedSingle,
-            Font = new Font("Segoe UI", 9.5f)
+            Font = new Font("Segoe UI", 9.5f),
+            AccessibleName = label,
+            PlaceholderText = placeholderText
         };
         layout.Controls.Add(tb);
         return tb;
