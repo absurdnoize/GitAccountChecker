@@ -1,0 +1,3 @@
+## 2024-11-06 - WinForms Accessibility and Form Hints
+**Learning:** When creating custom inputs in WinForms (like mapping visual Labels next to TextBoxes without native `Label.Target` equivalents), screen readers can lose context. Using `TextBox.AccessibleName` bound to the visual label text greatly improves accessibility. Additionally, utilizing `PlaceholderText` adds valuable context for expected formats when the input is empty.
+**Action:** Always map the text of adjacent visual Labels to the `TextBox.AccessibleName` property and utilize the `PlaceholderText` property to provide format hints in WinForms UI components.
