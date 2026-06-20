@@ -1,0 +1,3 @@
+## 2026-06-20 - WinForms Implicit Label Association
+**Learning:** WinForms TextBoxes do not automatically inherit accessibility names from adjacent Labels, unlike semantic HTML where `<label for='id'>` natively connects them. Screen readers often announce these as unlabeled inputs, causing confusion for users navigating via keyboard or assistive technologies.
+**Action:** Always explicitly map the text of adjacent visual Labels to the `TextBox.AccessibleName` property and utilize the `PlaceholderText` property to provide format hints for improved accessibility when modifying or creating WinForms UI components.
