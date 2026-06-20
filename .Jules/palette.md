@@ -1,0 +1,3 @@
+## 2024-05-24 - WinForms AccessibleName and PlaceholderText
+**Learning:** In WinForms applications, adjacent visual Labels are not automatically associated with their corresponding input fields for screen readers. This can cause severe accessibility issues for users relying on assistive technologies.
+**Action:** Always explicitly map the text of adjacent visual Labels to the `TextBox.AccessibleName` property. Additionally, utilize the `PlaceholderText` property to provide clear format hints (e.g., "e.g. John Doe") for improved accessibility and usability.
