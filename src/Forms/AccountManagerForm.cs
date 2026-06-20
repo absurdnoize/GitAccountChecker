@@ -380,13 +380,21 @@ public class AccountEditDialog : Form
             Text = label, AutoSize = true, Anchor = AnchorStyles.Right,
             ForeColor = Color.FromArgb(140, 140, 175)
         });
+
+        string placeholder = "";
+        if (label.Equals("Label", StringComparison.OrdinalIgnoreCase)) placeholder = "e.g. Work or Personal";
+        else if (label.Equals("Name", StringComparison.OrdinalIgnoreCase)) placeholder = "e.g. Jane Doe";
+        else if (label.Equals("Email", StringComparison.OrdinalIgnoreCase)) placeholder = "e.g. jane@example.com";
+
         var tb = new TextBox
         {
             Text = value, Dock = DockStyle.Fill,
             BackColor = Color.FromArgb(24, 24, 40),
             ForeColor = Color.FromArgb(230, 230, 255),
             BorderStyle = BorderStyle.FixedSingle,
-            Font = new Font("Segoe UI", 9.5f)
+            Font = new Font("Segoe UI", 9.5f),
+            AccessibleName = label,
+            PlaceholderText = placeholder
         };
         layout.Controls.Add(tb);
         return tb;
