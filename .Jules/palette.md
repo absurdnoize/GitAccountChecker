@@ -1,0 +1,5 @@
+## 2025-02-12 - WinForms TextBoxes and Accessible Names
+
+**Learning:** In WinForms, screen readers rely heavily on the `AccessibleName` property to announce elements correctly. Because Visual Studio's drag-and-drop designer and the basic UI hierarchy don't implicitly associate nearby visual `Label` controls with a `TextBox`, the inputs are announced merely as "edit" to screen reader users unless the accessible name is explicitly set. Additionally, providing format hints via `PlaceholderText` directly aids cognitive accessibility and is native as of .NET Core 3.1.
+
+**Action:** Whenever creating or instantiating a `TextBox` component in WinForms (either inline or via code-behind helper methods), explicitly assign its `AccessibleName` property to match the text of its adjacent visual label, and utilize the `PlaceholderText` property to provide formatting hints. This ensures a consistent and screen-reader-friendly user experience across all forms and dialogs.
