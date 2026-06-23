@@ -1,0 +1,3 @@
+## 2024-03-24 - Accessibility and Format Hints in WinForms
+**Learning:** In Windows Forms applications, screen readers may fail to associate adjacent text labels with text inputs. Also, empty inputs lack format guidance.
+**Action:** Always map the text of adjacent visual labels to the `TextBox.AccessibleName` property and utilize the `PlaceholderText` property to provide format hints. This improves accessibility and provides immediate context for the user.
