@@ -1,0 +1,3 @@
+## 2024-06-25 - Improve TextBox Accessibility in WinForms
+**Learning:** In Windows Forms applications where `Label` controls are placed adjacent to `TextBox` controls visually, screen readers may not automatically associate them. Without explicitly mapping the `TextBox.AccessibleName` to the label text, users relying on assistive technology lose vital context.
+**Action:** When designing or refactoring WinForms input dialogues, systematically pass the visual label text into the `AccessibleName` property of the `TextBox`. Additionally, utilize `PlaceholderText` to provide clear formatting hints without cluttering the UI.
