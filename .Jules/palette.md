@@ -1,0 +1,3 @@
+## 2026-06-29 - Map Visual Labels to AccessibleName and Use PlaceholderText in WinForms
+**Learning:** In Windows Forms applications, visually adjacent labels do not automatically associate with input fields for screen readers. Inputs without clear mapping or format hints can be challenging for users relying on assistive technologies or who need guidance on expected input formats.
+**Action:** When building or modifying custom WinForms dialogs, explicitly map the text of adjacent visual labels to the `AccessibleName` property of the `TextBox` controls. Additionally, utilize the `PlaceholderText` property to provide inline hints, ensuring a more accessible and guided user experience.
