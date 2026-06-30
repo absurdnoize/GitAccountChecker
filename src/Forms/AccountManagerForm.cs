@@ -386,7 +386,9 @@ public class AccountEditDialog : Form
             BackColor = Color.FromArgb(24, 24, 40),
             ForeColor = Color.FromArgb(230, 230, 255),
             BorderStyle = BorderStyle.FixedSingle,
-            Font = new Font("Segoe UI", 9.5f)
+            Font = new Font("Segoe UI", 9.5f),
+            AccessibleName = label,
+            PlaceholderText = label == "Label" ? "e.g. Work" : (label == "Name" ? "e.g. John Doe" : (label == "Email" ? "e.g. john@example.com" : ""))
         };
         layout.Controls.Add(tb);
         return tb;
