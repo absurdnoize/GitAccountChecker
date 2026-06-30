@@ -1,0 +1,3 @@
+## 2024-07-01 - Enhancing Accessible Textbox Patterns in WinForms
+**Learning:** In WinForms applications built entirely through code without a visual designer, inputs often lack the accessible names screen readers expect, even when visually paired with labels. Standard ARIA principles (like `aria-label`) translate directly to setting the `AccessibleName` property on `TextBox` controls.
+**Action:** When creating custom form generation methods (like `AddRow` or `AddField`) that pair labels with inputs, always include a parameter for the placeholder text (`PlaceholderText`) and map the provided label text to the input's `AccessibleName` property to ensure consistent accessibility compliance.
