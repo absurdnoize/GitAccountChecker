@@ -1,0 +1,3 @@
+## 2025-02-18 - WinForms Accessibility and Focus States
+**Learning:** When dynamically creating layout panels in WinForms, input controls like `TextBox` do not automatically inherit screen reader associations from nearby `Label` controls. This causes screen readers to announce inputs as blank or generic "edit" without context.
+**Action:** Always explicitly map the text of adjacent visual Labels to the `TextBox.AccessibleName` property, and utilize the `PlaceholderText` property to provide a visible fallback hint. This ensures proper ARIA-like accessibility and improves focus context without requiring complex UI restyling.
