@@ -1,0 +1,3 @@
+## 2024-07-02 - WinForms TextBox Accessibility and Format Hints
+**Learning:** WinForms TextBoxes paired with adjacent visual labels (using `Label`) do not automatically associate their context for screen readers. Furthermore, providing inline format examples in complex data entry dialogs significantly improves usability without taking up extra screen space.
+**Action:** When creating or modifying WinForms UI components, explicitly map the text of adjacent visual Labels to the `TextBox.AccessibleName` property and utilize the `PlaceholderText` property to provide format hints for improved accessibility and UX.
