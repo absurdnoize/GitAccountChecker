@@ -1,0 +1,3 @@
+## 2024-05-24 - WinForms TextBox Accessibility and Placeholder Hints
+**Learning:** In Windows Forms applications, screen readers often fail to associate visual `Label` controls with adjacent `TextBox` inputs automatically unless explicitly linked. Additionally, users lack context for expected input formats in blank textboxes.
+**Action:** Always map the text of the adjacent visual label to the `TextBox.AccessibleName` property to ensure screen readers announce the field correctly. Furthermore, utilize the `TextBox.PlaceholderText` property (available in modern .NET WinForms) to provide inline format hints (e.g., "e.g. Jane Doe" for a Name field), improving both accessibility and general UX.
