@@ -1,0 +1,3 @@
+## 2024-03-24 - Accessibility improvements for WinForms TextBoxes
+**Learning:** In WinForms applications, adjacent visual Labels do not automatically provide accessible names to TextBox controls. Relying only on Labels leaves screen readers without context.
+**Action:** Explicitly map the text of adjacent visual Labels to the `TextBox.AccessibleName` property and utilize the `PlaceholderText` property to provide format hints for improved accessibility.
