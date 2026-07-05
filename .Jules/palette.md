@@ -1,0 +1,5 @@
+## 2024-03-24 - Map Visual Labels to WinForms TextBoxes for Accessibility
+
+**Learning:** When developing Windows Forms applications, screen readers do not automatically associate adjacent visual `Label` controls with `TextBox` inputs. Unlike HTML where `<label for="...">` explicitly links the two, WinForms requires explicit configuration of the `AccessibleName` property on the interactive element to ensure it is properly announced by assistive technologies.
+
+**Action:** Whenever dynamically generating form rows or custom form layouts (e.g., using `TableLayoutPanel` to pair Labels and TextBoxes), always map the `Text` property of the `Label` to the `AccessibleName` property of the adjacent `TextBox`. Additionally, utilize the `PlaceholderText` property to provide contextual format hints (e.g., "e.g. Jane Doe") to further improve usability and clarity for all users.

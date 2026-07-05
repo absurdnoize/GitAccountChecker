@@ -89,11 +89,18 @@ public class AccountDialog : Form
     TextBox AddRow(TableLayoutPanel t, string lbl, string val)
     {
         t.Controls.Add(new Label { Text = lbl, ForeColor = Muted, AutoSize = true, Anchor = AnchorStyles.Right });
+
+        string hint = "";
+        if (lbl == "Name") hint = "e.g. Jane Doe";
+        else if (lbl == "Email") hint = "e.g. jane@example.com";
+        else if (lbl == "Label") hint = "e.g. Work or Personal";
+
         var tb = new TextBox
         {
             Text = val, Dock = DockStyle.Fill,
             BackColor = Input, ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle,
-            Font = new Font("Segoe UI", 9.5f), Margin = new Padding(0, 4, 0, 4)
+            Font = new Font("Segoe UI", 9.5f), Margin = new Padding(0, 4, 0, 4),
+            AccessibleName = lbl, PlaceholderText = hint
         };
         t.Controls.Add(tb);
         return tb;
@@ -134,7 +141,8 @@ public class ProcessPickerDialog : Form
             Dock = DockStyle.Top, Height = 30,
             BackColor = Color.FromArgb(14, 14, 24), ForeColor = FgText,
             BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 9.5f),
-            Margin = new Padding(12, 0, 12, 0)
+            Margin = new Padding(12, 0, 12, 0),
+            AccessibleName = "Search running processes", PlaceholderText = "Search..."
         };
 
         var list = new ListBox
@@ -228,11 +236,11 @@ public class ManualProcessDialog : Form
         Controls.Add(layout);
 
         layout.Controls.Add(new Label { Text = "Display Name", ForeColor = Muted, AutoSize = true, Anchor = AnchorStyles.Right });
-        _tbDisplay = new TextBox { Dock = DockStyle.Fill, BackColor = Color.FromArgb(14,14,24), ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle };
+        _tbDisplay = new TextBox { Dock = DockStyle.Fill, BackColor = Color.FromArgb(14,14,24), ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle, AccessibleName = "Display Name" };
         layout.Controls.Add(_tbDisplay);
 
         layout.Controls.Add(new Label { Text = ".exe name", ForeColor = Muted, AutoSize = true, Anchor = AnchorStyles.Right });
-        _tbExe = new TextBox { Dock = DockStyle.Fill, BackColor = Color.FromArgb(14,14,24), ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle, PlaceholderText = "e.g. rider64.exe" };
+        _tbExe = new TextBox { Dock = DockStyle.Fill, BackColor = Color.FromArgb(14,14,24), ForeColor = FgText, BorderStyle = BorderStyle.FixedSingle, PlaceholderText = "e.g. rider64.exe", AccessibleName = ".exe name" };
         layout.Controls.Add(_tbExe);
 
         var bar = new Panel { Dock = DockStyle.Bottom, Height = 54, BackColor = Card };
